@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霍曼轉移軌道物理實驗室</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #040711;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* ==========================================================================
+           Pure HTML/CSS Clean Mathematical Typography (Zero Garbled Symbols)
+           ========================================================================== */
+        .math-box {
+            font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.22rem;
+        }
+        .var {
+            font-style: italic;
+            font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+        }
+        .vec {
+            font-style: italic;
+            font-weight: 700;
+            text-decoration: overline;
+        }
+        .math-box sub, .var sub {
+            font-style: normal;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.72em;
+            vertical-align: -0.22em;
+            margin-left: 0.04em;
+            color: #cbd5e1;
+        }
+        .math-box sup, .var sup {
+            font-style: normal;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.72em;
+            vertical-align: 0.42em;
+            margin-left: 0.04em;
+        }
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            font-size: 0.92em;
+        }
+        .frac > .num {
+            border-bottom: 1.2px solid #94a3b8;
+            padding: 0 0.3rem 0.08rem;
+            text-align: center;
+            width: 100%;
+        }
+        .frac > .den {
+            padding: 0.08rem 0.3rem 0;
+            text-align: center;
+            width: 100%;
+        }
+        .sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            margin: 0 0.14rem;
+        }
+        .sqrt-rad {
+            display: inline-flex;
+            align-items: stretch;
+            width: 0.65em;
+            margin-right: -1px;
+            flex-shrink: 0;
+        }
+        .sqrt-rad::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M0 58 L5 52 L11 98 L20 1' fill='none' stroke='%23cbd5e1' stroke-width='2.6' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+        .sqrt-body {
+            border-top: 1.5px solid #cbd5e1;
+            padding: 0.35rem 0.25rem 0 0.12rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Clean UI Panels & Sliders */
+        .panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+            width: 100%;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            margin-top: -6px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #7dd3fc;
+        }
+        input[type=range]:disabled::-webkit-slider-thumb {
+            background: #475569;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col select-none">
+
+    <!-- ==========================================================================
+         TOP BAR: Clean Mode Switcher & Global Playback Controls
+         ========================================================================== -->
+    <header class="panel border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-20">
+        <!-- App Title & Mode Tabs -->
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2.5 pr-2">
+                <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
+                    </svg>
+                </div>
+                <span class="font-bold text-base tracking-wide text-white">霍曼轉移軌道物理實驗室</span>
+            </div>
+        </div>
+
+        <!-- Global Playback Bar & Status -->
+        <div class="flex flex-wrap items-center gap-3">
+            <div id="statusBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 flex items-center gap-2">
+                <span id="statusDot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                <span id="statusText">初始圓軌道巡航中</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1">
+                <button id="playPauseBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition">
+                    暫停
+                </button>
+                <button id="resetBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">
+                    重置
+                </button>
+                <div class="h-4 w-px bg-slate-700 mx-1"></div>
+                <span class="text-xs text-slate-400">倍速</span>
+                <input type="range" id="speedSlider" min="0.2" max="2.5" step="0.1" value="1.0" class="w-16 sm:w-20">
+                <span id="speedLabel" class="mono text-xs text-sky-300 w-8 text-right">1.0x</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN WORKSPACE: Left Stage (Canvas + Telemetry) & Right Control/Formula Panel
+         ========================================================================== -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 max-w-[1760px] w-full mx-auto">
+
+        <!-- LEFT 7 COLUMNS: Interactive Starfield Canvas + Clean Bottom Telemetry -->
+        <section class="lg:col-span-7 flex flex-col gap-3">
+
+            <!-- Starfield Canvas Card (Fixed Height to Prevent Resize Feedback Loop) -->
+            <div class="relative h-[420px] sm:h-[490px] lg:h-[540px] shrink-0 rounded-2xl overflow-hidden border border-slate-800 bg-[#030610] shadow-2xl">
+                <canvas id="simCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+                <!-- Top Canvas Overlay Bar: Clean Layer Toggles -->
+                <div id="hohmannOverlays" class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <!-- Legend Pills -->
+                    <div class="panel px-3 py-1.5 rounded-xl flex flex-wrap items-center gap-3 text-xs pointer-events-auto">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span>初始軌道 r<sub>1</sub></span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span>轉移橢圓 a<sub>t</sub></span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-b-2 border-dashed border-emerald-400 inline-block"></span>目標軌道 r<sub>2</sub></span>
+                    </div>
+
+                    <!-- Layer Checkboxes -->
+                    <div class="panel px-3 py-1.5 rounded-xl flex flex-wrap items-center gap-3 text-xs pointer-events-auto">
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white">
+                            <input type="checkbox" id="chkVel" checked class="accent-lime-400">
+                            <span>速度 v</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white">
+                            <input type="checkbox" id="chkForce" checked class="accent-rose-400">
+                            <span>引力 F<sub>g</sub></span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white">
+                            <input type="checkbox" id="chkKepler" checked class="accent-sky-400">
+                            <span>等面積扇形</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white">
+                            <input type="checkbox" id="chkTarget" checked class="accent-pink-400">
+                            <span>目標衛星</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Mode 2 (Gravity Assist) Top Canvas Bar -->
+                <div id="assistOverlays" class="hidden absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <div class="panel p-1 rounded-xl flex items-center gap-1 text-xs pointer-events-auto">
+                        <button data-view="split" class="assist-view-btn px-2.5 py-1 rounded-lg font-medium bg-sky-500 text-slate-950">雙視角並排 (行星系 + 太陽系)</button>
+                        <button data-view="planet" class="assist-view-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">行星座標系</button>
+                        <button data-view="sun" class="assist-view-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">太陽座標系</button>
+                    </div>
+                    <div class="panel px-3 py-1.5 rounded-xl flex items-center gap-3 text-xs pointer-events-auto">
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white">
+                            <input type="checkbox" id="chkAssistTriangle" checked class="accent-amber-400">
+                            <span>顯示速度向量合成圖</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Toast Notification Banner -->
+                <div id="canvasToast" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-slate-900/95 border border-amber-400/50 text-amber-200 text-xs font-medium shadow-lg">
+                    推進器點火中
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT 5 COLUMNS: Clean Tabbed Control & Formula Panel (Zero Clutter) -->
+        <aside class="lg:col-span-5 flex flex-col gap-3">
+
+            <!-- Right Panel Card -->
+            <div class="panel rounded-2xl p-4 flex flex-col space-y-4">
+
+                <!-- Sub-navigation Tabs: "參數設定與操作" vs "核心物理公式" -->
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 w-full">
+                        <button id="tabControlsBtn" class="flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-white shadow">
+                            1. 物理參數調整與操作
+                        </button>
+                        <button id="tabFormulasBtn" class="flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white">
+                            2. 物理公式與即時數值
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================================================================
+                     MODE 1 (HOHMANN) - CONTROLS TAB
+                     ================================================================== -->
+                <div id="hohmannControlsPane" class="flex flex-col space-y-3">
+                    <!-- Row 1: Initial Orbit Radius r1 -->
+                    <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3">
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-sky-300 font-medium">初始圓軌道半徑 <i class="var">r</i><sub>1</sub></span>
+                            <span id="lblR1" class="mono font-bold text-sky-300">1.50 R<sub>0</sub> (9,555 km)</span>
+                        </div>
+                        <input type="range" id="sldR1" min="1.00" max="7.00" step="0.05" value="1.50">
+                    </div>
+
+                    <!-- Row 2: Corresponding Orbital Velocity Info -->
+                    <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div>
+                            <div class="text-[10px] text-slate-400">初始速率 v<sub>1</sub></div>
+                            <div id="ctrlValV1" class="mono text-xs font-bold text-sky-300 mt-0.5">6.46 km/s</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400">目標速率 v<sub>2</sub></div>
+                            <div id="ctrlValV2" class="mono text-xs font-bold text-emerald-300 mt-0.5">4.23 km/s</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400">起點 v<sub>t1</sub></div>
+                            <div id="ctrlValVt1" class="mono text-xs font-bold text-amber-300 mt-0.5">7.64 km/s</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400">終點 v<sub>t2</sub></div>
+                            <div id="ctrlValVt2" class="mono text-xs font-bold text-orange-300 mt-0.5">3.30 km/s</div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Target Orbit Radius r2 -->
+                    <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3">
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-emerald-300 font-medium">目標圓軌道半徑 <i class="var">r</i><sub>2</sub> <span class="text-slate-400 font-normal">(可大於或小於 r<sub>1</sub>)</span></span>
+                            <span id="lblR2" class="mono font-bold text-emerald-300">3.50 R<sub>0</sub> (22,295 km)</span>
+                        </div>
+                        <input type="range" id="sldR2" min="1.00" max="7.00" step="0.05" value="3.50">
+                    </div>
+
+                    <!-- Row 4: Burn 1 Accuracy Ratio -->
+                    <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3">
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-amber-300 font-medium">第一次點火推力比例 <i class="var">η</i> <span class="text-slate-400 font-normal">(100% 為標準霍曼轉移)</span></span>
+                            <span id="lblEta" class="mono font-bold text-amber-300">100% (標準)</span>
+                        </div>
+                        <input type="range" id="sldEta" min="50" max="135" step="5" value="100">
+                    </div>
+
+                    <!-- Row 5: Auto Hohmann Burn -->
+                    <button id="btnAutoHohmann" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg transition flex items-center justify-center gap-2">
+                        <span>執行自動霍曼轉移 (自動對準發射窗口並完成兩次點火)</span>
+                    </button>
+
+                    <!-- Row 6: Two Manual Burns -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btnBurn1" class="py-2.5 px-3 rounded-xl font-semibold text-xs bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 transition flex flex-col items-center">
+                            <span>手動第一次點火 (Δv<sub>1</sub>)</span>
+                            <span id="subBurn1" class="mono text-[11px] text-sky-300 mt-0.5">+1.18 km/s</span>
+                        </button>
+                        <button id="btnBurn2" disabled class="py-2.5 px-3 rounded-xl font-semibold text-xs bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 disabled:pointer-events-none text-emerald-200 border border-emerald-400/40 transition flex flex-col items-center">
+                            <span>手動第二次點火 (Δv<sub>2</sub>)</span>
+                            <span id="subBurn2" class="mono text-[11px] text-emerald-300 mt-0.5">+0.93 km/s</span>
+                        </button>
+                    </div>
+
+                    <!-- Row 7: Telemetry Cards & Energy History Chart -->
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                                <div id="telLabel3" class="text-[11px] text-slate-400">動能 K</div>
+                                <div id="telVal3" class="text-sm font-bold mono text-lime-300 mt-0.5">+20.9 GJ</div>
+                                <div id="telSub3" class="text-[10px] text-slate-400">½mv²</div>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                                <div id="telLabel4" class="text-[11px] text-slate-400">重力位能 U</div>
+                                <div id="telVal4" class="text-sm font-bold mono text-sky-300 mt-0.5">-41.7 GJ</div>
+                                <div id="telSub4" class="text-[10px] text-slate-400">-GMm/r</div>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                                <div id="telLabel5" class="text-[11px] text-slate-400">總力學能 E</div>
+                                <div id="telVal5" class="text-sm font-bold mono text-amber-300 mt-0.5">-20.9 GJ</div>
+                                <div id="telSub5" class="text-[10px] text-slate-400">K + U</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 h-[88px] flex flex-col">
+                            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 px-1">
+                                <span id="chartTitle">力學能即時演化曲線</span>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="flex items-center gap-1 text-lime-300"><span class="w-2 h-0.5 bg-lime-400"></span>動能 K</span>
+                                    <span class="flex items-center gap-1 text-amber-300"><span class="w-2 h-0.5 bg-amber-400"></span>總能 E</span>
+                                    <span class="flex items-center gap-1 text-sky-300"><span class="w-2 h-0.5 bg-sky-400"></span>位能 U</span>
+                                </div>
+                            </div>
+                            <div class="relative flex-1 w-full">
+                                <canvas id="chartCanvas" class="w-full h-full block"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================================
+                     MODE 1 (HOHMANN) - CLEAN FORMULAS TAB
+                     ================================================================== -->
+                <div id="hohmannFormulasPane" class="hidden flex flex-col space-y-2.5">
+                    <!-- Formula 1 -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold text-amber-300 mb-1">1. 轉移橢圓半長軸與轉移時間</div>
+                            <div class="math-box">
+                                <span class="var">a</span><sub>t</sub> =
+                                <span class="frac"><span class="num"><span class="var">r</span><sub>1</sub> + <span class="var">r</span><sub>2</sub></span><span class="den">2</span></span>
+                                <span class="mx-2 text-slate-500">|</span>
+                                <span class="var">t</span><sub>H</sub> = π
+                                <span class="sqrt"><span class="sqrt-rad"></span><span class="sqrt-body"><span class="frac"><span class="num"><span class="var">a</span><sub>t</sub><sup>3</sup></span><span class="den"><span class="var">GM</span></span></span></span></span>
+                            </div>
+                        </div>
+                        <div class="text-right mono text-xs">
+                            <div id="fValAt" class="font-bold text-amber-300">a<sub>t</sub> = 2.50 R₀</div>
+                            <div id="fValTh" class="text-slate-300 mt-1">t<sub>H</sub> = 166.0 min</div>
+                        </div>
+                    </div>
+
+                    <!-- Formula 2 -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-300 mb-1">2. 圓軌道速率公式 (向心力 = 萬有引力)</div>
+                            <div class="math-box">
+                                <span class="var">v</span><sub>1</sub> =
+                                <span class="sqrt"><span class="sqrt-rad"></span><span class="sqrt-body"><span class="frac"><span class="num"><span class="var">GM</span></span><span class="den"><span class="var">r</span><sub>1</sub></span></span></span></span>
+                                <span class="mx-2 text-slate-500">|</span>
+                                <span class="var">v</span><sub>2</sub> =
+                                <span class="sqrt"><span class="sqrt-rad"></span><span class="sqrt-body"><span class="frac"><span class="num"><span class="var">GM</span></span><span class="den"><span class="var">r</span><sub>2</sub></span></span></span></span>
+                            </div>
+                        </div>
+                        <div class="text-right mono text-xs">
+                            <div id="fValV1" class="font-bold text-sky-300">v₁ = 6.46 km/s</div>
+                            <div id="fValV2" class="font-bold text-emerald-300 mt-1">v₂ = 4.23 km/s</div>
+                        </div>
+                    </div>
+
+                    <!-- Formula 3 -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold text-lime-300 mb-1">3. 活力公式 (橢圓軌道任意位置速率)</div>
+                            <div class="math-box">
+                                <span class="var">v</span> =
+                                <span class="sqrt">
+                                    <span class="sqrt-rad"></span>
+                                    <span class="sqrt-body">
+                                        <span class="var">GM</span>
+                                        <span>(</span>
+                                        <span class="frac"><span class="num">2</span><span class="den"><span class="var">r</span></span></span>
+                                        <span>−</span>
+                                        <span class="frac"><span class="num">1</span><span class="den"><span class="var">a</span></span></span>
+                                        <span>)</span>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-right mono text-xs">
+                            <div id="fValVt1" class="text-sky-300">起點 v<sub>t1</sub> = 7.64 km/s</div>
+                            <div id="fValVt2" class="text-emerald-300 mt-1">終點 v<sub>t2</sub> = 3.30 km/s</div>
+                        </div>
+                    </div>
+
+                    <!-- Formula 4 -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold text-orange-300 mb-1">4. 兩次點火所需速度變化量</div>
+                            <div class="math-box">
+                                Δ<span class="var">v</span><sub>1</sub> = <span class="var">v</span><sub>t1</sub> − <span class="var">v</span><sub>1</sub>
+                                <span class="mx-2 text-slate-500">|</span>
+                                Δ<span class="var">v</span><sub>2</sub> = <span class="var">v</span><sub>2</sub> − <span class="var">v</span><sub>t2</sub>
+                            </div>
+                        </div>
+                        <div class="text-right mono text-xs">
+                            <div id="fValDv1" class="font-bold text-sky-300">Δv₁ = +1.18 km/s</div>
+                            <div id="fValDv2" class="font-bold text-emerald-300 mt-1">Δv₂ = +0.93 km/s</div>
+                        </div>
+                    </div>
+
+                    <!-- Formula 5 -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold text-purple-300 mb-1">5. 軌道總力學能守恆定律</div>
+                            <div class="math-box">
+                                <span class="var">E</span> = <span class="var">K</span> + <span class="var">U</span> =
+                                <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="var">mv</span><sup>2</sup> −
+                                <span class="frac"><span class="num"><span class="var">GMm</span></span><span class="den"><span class="var">r</span></span></span> = −
+                                <span class="frac"><span class="num"><span class="var">GMm</span></span><span class="den">2<span class="var">a</span></span></span>
+                            </div>
+                        </div>
+                        <div class="text-right mono text-xs">
+                            <div id="fValE" class="font-bold text-amber-300">E = -20.9 GJ</div>
+                            <div class="text-slate-400 mt-1">由半長軸 a 唯一決定</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // ============================================================================
+        // Global Application State
+        // ============================================================================
+        const app = {
+            rightTab: 'CONTROLS', // 'CONTROLS' | 'FORMULAS'
+            playing: true,
+            simSpeed: 1.0,
+            stars: [],
+            particles: [],
+            energyHistory: []
+        };
+
+        // ============================================================================
+        // Hohmann Transfer Fixed Earth Parameters & State
+        // ============================================================================
+        const EARTH_PARAMS = {
+            name: '地球',
+            unit: 'R0',
+            R0_km: 6370,
+            V0_kms: 7.91,
+            E0_MJkg: 62.55,
+            T0_min: 13.42,
+            timeUnit: 'min',
+            massM: 1.00,
+            rocketMass: 1000,
+            colors: ['#60a5fa', '#2563eb', '#0f172a']
+        };
+
+        const hState = {
+            r1: 1.50,
+            r2: 3.50,
+            eta: 1.00,
+            x: 1.50,
+            y: 0.0,
+            vx: 0.0,
+            vy: 1 / Math.sqrt(1.50),
+            phase: 'ORBIT_1', // 'ORBIT_1' | 'WAIT_WINDOW' | 'BURN_1' | 'TRANSFER' | 'BURN_2' | 'ORBIT_2' | 'FREE_ELLIPSE'
+            autoMode: false,
+            burnProgress: 0,
+            burnStartVx: 0,
+            burnStartVy: 0,
+            burnTargetVx: 0,
+            burnTargetVy: 0,
+            perigeeAngle: 0,
+            targetAngle: 1.2,
+            trail: [],
+            keplerSectors: [],
+            currentSector: [],
+            sectorTimer: 0
+        };
+
+        // Canvas Contexts
+        const simCanvas = document.getElementById('simCanvas');
+        const ctx = simCanvas.getContext('2d');
+        const chartCanvas = document.getElementById('chartCanvas');
+        const cCtx = chartCanvas.getContext('2d');
+
+        // Initialize Starfield
+        function initStars() {
+            app.stars = [];
+            for (let i = 0; i < 160; i++) {
+                app.stars.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    r: Math.random() * 1.5 + 0.4,
+                    alpha: Math.random() * 0.6 + 0.25,
+                    speed: Math.random() * 0.03 + 0.01,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('canvasToast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            clearTimeout(app.toastTimer);
+            app.toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 3200);
+        }
+
+        // ============================================================================
+        // HOHMANN TRANSFER PHYSICS & CALCULATIONS
+        // ============================================================================
+        function getHohmannMath() {
+            const { r1, r2 } = hState;
+            const massM = EARTH_PARAMS.massM;
+            const at = (r1 + r2) / 2;
+            const v1 = Math.sqrt(massM / r1);
+            const v2 = Math.sqrt(massM / r2);
+            const vt1 = Math.sqrt(massM * (2 / r1 - 1 / at));
+            const vt2 = Math.sqrt(massM * (2 / r2 - 1 / at));
+            const dv1 = vt1 - v1;
+            const dv2 = v2 - vt2;
+            const tH = Math.PI * Math.sqrt(Math.pow(at, 3) / massM);
+            const omega2 = Math.sqrt(massM / Math.pow(r2, 3));
+            const leadAngle = ((Math.PI - omega2 * tH) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            return { at, v1, v2, vt1, vt2, dv1, dv2, tH, omega2, leadAngle };
+        }
+
+        function getHohmannTelemetry() {
+            const gm = EARTH_PARAMS.massM;
+            const r = Math.hypot(hState.x, hState.y);
+            const vSq = hState.vx * hState.vx + hState.vy * hState.vy;
+            const v = Math.sqrt(vSq);
+            const K_norm = 0.5 * vSq;
+            const U_norm = -gm / r;
+            const E_norm = K_norm + U_norm;
+            const a = Math.abs(E_norm) > 1e-5 ? -gm / (2 * E_norm) : 999;
+            return { r, v, K_norm, U_norm, E_norm, a };
+        }
+
+        function resetHohmann() {
+            hState.r1 = parseFloat(document.getElementById('sldR1').value);
+            hState.r2 = parseFloat(document.getElementById('sldR2').value);
+            hState.eta = parseFloat(document.getElementById('sldEta').value) / 100;
+
+            if (Math.abs(hState.r2 - hState.r1) < 0.15) {
+                hState.r2 = hState.r2 >= hState.r1 ? Math.min(7.0, hState.r1 + 0.25) : Math.max(1.0, hState.r1 - 0.25);
+                document.getElementById('sldR2').value = hState.r2.toFixed(2);
+            }
+
+            const m = getHohmannMath();
+            hState.x = hState.r1;
+            hState.y = 0;
+            hState.vx = 0;
+            hState.vy = m.v1;
+            hState.perigeeAngle = 0;
+            hState.targetAngle = (m.leadAngle - 0.35 + Math.PI * 2) % (Math.PI * 2);
+            hState.phase = 'ORBIT_1';
+            hState.autoMode = false;
+            hState.trail = [];
+            hState.keplerSectors = [];
+            hState.currentSector = [];
+            hState.sectorTimer = 0;
+            app.particles = [];
+            app.energyHistory = [];
+
+            document.getElementById('sldR1').disabled = false;
+            document.getElementById('sldR2').disabled = false;
+
+            syncUI();
+        }
+
+        function triggerHohmannBurn1() {
+            if (hState.phase !== 'ORBIT_1' && hState.phase !== 'WAIT_WINDOW') return;
+            const m = getHohmannMath();
+            const vMag = Math.hypot(hState.vx, hState.vy);
+            const tx = hState.vx / vMag;
+            const ty = hState.vy / vMag;
+
+            hState.perigeeAngle = Math.atan2(hState.y, hState.x);
+            hState.trail = [{ x: hState.x, y: hState.y }];
+            hState.keplerSectors = [];
+            hState.currentSector = [{ x: hState.x, y: hState.y }];
+            hState.sectorTimer = 0;
+
+            const actualDv1 = m.dv1 * hState.eta;
+            const targetSpeed = Math.max(0.15, m.v1 + actualDv1);
+
+            hState.burnStartVx = hState.vx;
+            hState.burnStartVy = hState.vy;
+            hState.burnTargetVx = tx * targetSpeed;
+            hState.burnTargetVy = ty * targetSpeed;
+            hState.burnProgress = 0;
+            hState.phase = 'BURN_1';
+
+            document.getElementById('sldR1').disabled = true;
+            document.getElementById('sldR2').disabled = true;
+
+            const dvKms = actualDv1 * EARTH_PARAMS.V0_kms;
+            showToast(`第一次點火 (Δv₁ = ${dvKms >= 0 ? '+' : ''}${dvKms.toFixed(2)} km/s)：進入轉移橢圓軌道`);
+            syncUI();
+        }
+
+        function triggerHohmannBurn2() {
+            if (hState.phase !== 'TRANSFER' && hState.phase !== 'FREE_ELLIPSE') return;
+            const r = Math.hypot(hState.x, hState.y);
+            const vCirc = Math.sqrt(EARTH_PARAMS.massM / r);
+            const tx = -hState.y / r;
+            const ty = hState.x / r;
+
+            const currentVt = hState.vx * tx + hState.vy * ty;
+            const dv2Sim = vCirc - currentVt;
+
+            hState.burnStartVx = hState.vx;
+            hState.burnStartVy = hState.vy;
+            hState.burnTargetVx = tx * vCirc;
+            hState.burnTargetVy = ty * vCirc;
+            hState.burnProgress = 0;
+            hState.phase = 'BURN_2';
+
+            const dvKms = dv2Sim * EARTH_PARAMS.V0_kms;
+            showToast(`第二次點火 (Δv₂ = ${dvKms >= 0 ? '+' : ''}${dvKms.toFixed(2)} km/s)：軌道圓化完成`);
+            syncUI();
+        }
+
+        function stepHohmannPhysics() {
+            const gm = EARTH_PARAMS.massM;
+            const m = getHohmannMath();
+            const dtBase = 0.0085 * app.simSpeed;
+            const subSteps = 8;
+            const dt = dtBase / subSteps;
+
+            if (hState.phase === 'BURN_1' || hState.phase === 'BURN_2') {
+                hState.burnProgress += 0.05 * app.simSpeed;
+                spawnFlameParticles(hState.x, hState.y, hState.vx, hState.vy);
+                if (hState.burnProgress >= 1) {
+                    hState.vx = hState.burnTargetVx;
+                    hState.vy = hState.burnTargetVy;
+                    hState.phase = hState.phase === 'BURN_1' ? 'TRANSFER' : 'ORBIT_2';
+                    if (hState.phase === 'ORBIT_2') hState.autoMode = false;
+                    syncUI();
+                } else {
+                    const t = hState.burnProgress;
+                    hState.vx = hState.burnStartVx + (hState.burnTargetVx - hState.burnStartVx) * t;
+                    hState.vy = hState.burnStartVy + (hState.burnTargetVy - hState.burnStartVy) * t;
+                }
+            } else {
+                for (let s = 0; s < subSteps; s++) {
+                    const rSq = hState.x * hState.x + hState.y * hState.y;
+                    const r = Math.sqrt(rSq);
+                    const invR3 = gm / (rSq * r);
+                    const ax = -hState.x * invR3;
+                    const ay = -hState.y * invR3;
+
+                    const halfVx = hState.vx + 0.5 * ax * dt;
+                    const halfVy = hState.vy + 0.5 * ay * dt;
+                    hState.x += halfVx * dt;
+                    hState.y += halfVy * dt;
+
+                    const rSqNew = hState.x * hState.x + hState.y * hState.y;
+                    const rNew = Math.sqrt(rSqNew);
+                    const invR3New = gm / (rSqNew * rNew);
+                    hState.vx = halfVx - 0.5 * hState.x * invR3New * dt;
+                    hState.vy = halfVy - 0.5 * hState.y * invR3New * dt;
+
+                    hState.targetAngle = (hState.targetAngle + m.omega2 * dt) % (Math.PI * 2);
+
+                    if (hState.phase === 'WAIT_WINDOW' && hState.autoMode) {
+                        let rAngle = Math.atan2(hState.y, hState.x);
+                        let diff = (hState.targetAngle - rAngle) % (Math.PI * 2);
+                        if (diff < 0) diff += Math.PI * 2;
+                        if (Math.abs(diff - m.leadAngle) < 0.035) {
+                            triggerHohmannBurn1();
+                            break;
+                        }
+                    }
+
+                    if (hState.phase === 'TRANSFER') {
+                        let curAngle = Math.atan2(hState.y, hState.x);
+                        let dAngle = curAngle - hState.perigeeAngle;
+                        while (dAngle < 0) dAngle += Math.PI * 2;
+                        if (dAngle >= Math.PI && dAngle < Math.PI + 0.35) {
+                            if (hState.autoMode) {
+                                triggerHohmannBurn2();
+                                break;
+                            } else {
+                                hState.phase = 'FREE_ELLIPSE';
+                                showToast('已抵達遠拱點：未點火將維持橢圓軌道週期巡航');
+                                syncUI();
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (hState.phase === 'TRANSFER' || hState.phase === 'FREE_ELLIPSE' || hState.phase === 'BURN_1') {
+                const last = hState.trail[hState.trail.length - 1];
+                if (!last || Math.hypot(hState.x - last.x, hState.y - last.y) > 0.035) {
+                    hState.trail.push({ x: hState.x, y: hState.y });
+                    if (hState.trail.length > 360) hState.trail.shift();
+                }
+
+                hState.sectorTimer += app.simSpeed;
+                hState.currentSector.push({ x: hState.x, y: hState.y });
+                if (hState.sectorTimer >= 28) {
+                    if (hState.currentSector.length > 2) {
+                        hState.keplerSectors.push([...hState.currentSector]);
+                        if (hState.keplerSectors.length > 6) hState.keplerSectors.shift();
+                    }
+                    hState.currentSector = [{ x: hState.x, y: hState.y }];
+                    hState.sectorTimer = 0;
+                }
+            }
+
+            const tel = getHohmannTelemetry();
+            const scaleGJ = EARTH_PARAMS.E0_MJkg * (EARTH_PARAMS.rocketMass / 1000);
+            app.energyHistory.push({
+                K: tel.K_norm * scaleGJ,
+                U: tel.U_norm * scaleGJ,
+                E: tel.E_norm * scaleGJ
+            });
+            if (app.energyHistory.length > 220) app.energyHistory.shift();
+        }
+
+        // ============================================================================
+        // RENDERING ENGINE: HOHMANN CANVAS
+        // ============================================================================
+        function spawnFlameParticles(x, y, vx, vy) {
+            const vMag = Math.hypot(vx, vy);
+            if (vMag < 1e-4) return;
+            const tx = vx / vMag;
+            const ty = vy / vMag;
+            for (let i = 0; i < 3; i++) {
+                const ang = (Math.random() - 0.5) * 0.4;
+                const dx = -(tx * Math.cos(ang) - ty * Math.sin(ang));
+                const dy = -(ty * Math.cos(ang) + tx * Math.sin(ang));
+                app.particles.push({
+                    x: x - tx * 0.08,
+                    y: y - ty * 0.08,
+                    vx: dx * 0.025,
+                    vy: dy * 0.025,
+                    life: 1.0
+                });
+            }
+        }
+
+        function renderMainCanvas() {
+            const rect = simCanvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (simCanvas.width !== Math.floor(rect.width * dpr) || simCanvas.height !== Math.floor(rect.height * dpr)) {
+                simCanvas.width = Math.floor(rect.width * dpr);
+                simCanvas.height = Math.floor(rect.height * dpr);
+            }
+
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            const W = rect.width;
+            const H = rect.height;
+
+            // Starfield background
+            const bg = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.75);
+            bg.addColorStop(0, '#0a132c');
+            bg.addColorStop(1, '#02040a');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            for (const s of app.stars) {
+                s.phase += s.speed;
+                const a = s.alpha + Math.sin(s.phase) * 0.2;
+                ctx.fillStyle = `rgba(255,255,255,${Math.max(0.1, a)})`;
+                ctx.beginPath();
+                ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            renderHohmannView(W, H);
+
+            ctx.restore();
+        }
+
+        function renderHohmannView(W, H) {
+            const cx = W / 2;
+            const cy = H / 2;
+            // Fixed max radius 7.0 R0 so canvas scale is locked right at startup
+            const maxR = 7.0 * 1.12;
+            const scale = Math.min(W, H) * 0.46 / maxR;
+            const toScr = (x, y) => ({ px: cx + x * scale, py: cy - y * scale });
+
+            // Subtle polar rings (1 R0 to 7 R0)
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+            ctx.lineWidth = 1;
+            for (let g = 1; g <= 7; g++) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, g * scale, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Kepler Equal-Area Sectors
+            if (document.getElementById('chkKepler').checked) {
+                hState.keplerSectors.forEach((sec, i) => {
+                    ctx.save();
+                    ctx.fillStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.14)' : 'rgba(251, 191, 36, 0.13)';
+                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.3)' : 'rgba(251, 191, 36, 0.3)';
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    sec.forEach(pt => {
+                        const sp = toScr(pt.x, pt.y);
+                        ctx.lineTo(sp.px, sp.py);
+                    });
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+
+            // Target Orbit r2 (Emerald Dashed)
+            ctx.save();
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, hState.r2 * scale, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Initial Orbit r1 (Sky Solid)
+            ctx.save();
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, hState.r1 * scale, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Theoretical Hohmann Transfer Ellipse
+            const pAng = hState.perigeeAngle || 0;
+            const at = (hState.r1 + hState.r2) / 2;
+            const ct = (hState.r2 - hState.r1) / 2;
+            const bt = Math.sqrt(hState.r1 * hState.r2);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(-pAng);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.ellipse(-ct * scale, 0, at * scale, bt * scale, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Active Transfer Trail
+            if (hState.trail.length > 1) {
+                ctx.save();
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.8;
+                ctx.shadowColor = '#f59e0b';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                hState.trail.forEach((pt, idx) => {
+                    const sp = toScr(pt.x, pt.y);
+                    if (idx === 0) ctx.moveTo(sp.px, sp.py);
+                    else ctx.lineTo(sp.px, sp.py);
+                });
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Central Planet
+            // Central Planet (Exact size = 1.0 R0)
+            const pRad = 1.0 * scale;
+            drawPlanetBody(ctx, cx, cy, pRad, EARTH_PARAMS.colors);
+
+            // Target Satellite
+            if (document.getElementById('chkTarget').checked) {
+                const sx = hState.r2 * Math.cos(hState.targetAngle);
+                const sy = hState.r2 * Math.sin(hState.targetAngle);
+                const sp = toScr(sx, sy);
+                ctx.save();
+                ctx.translate(sp.px, sp.py);
+                ctx.rotate(-hState.targetAngle);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(-10, -2.5, 20, 5);
+                ctx.fillStyle = '#fb7185';
+                ctx.beginPath();
+                ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Rocket & Vectors
+            const rPos = toScr(hState.x, hState.y);
+            const rMag = Math.hypot(hState.x, hState.y);
+            const vMag = Math.hypot(hState.vx, hState.vy);
+
+            if (document.getElementById('chkForce').checked) {
+                const fLen = Math.min(68, Math.max(20, (48 * EARTH_PARAMS.massM) / (rMag * rMag)));
+                drawCleanVector(ctx, rPos.px, rPos.py, rPos.px + (-hState.x / rMag) * fLen, rPos.py + (hState.y / rMag) * fLen, '#f43f5e', 'Fg');
+            }
+            if (document.getElementById('chkVel').checked && vMag > 1e-4) {
+                const vLen = 44 * vMag;
+                drawCleanVector(ctx, rPos.px, rPos.py, rPos.px + (hState.vx / vMag) * vLen, rPos.py + (-hState.vy / vMag) * vLen, '#a3e635', 'v');
+            }
+
+            // Flame Particles
+            for (let i = app.particles.length - 1; i >= 0; i--) {
+                const p = app.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.04;
+                if (p.life <= 0) {
+                    app.particles.splice(i, 1);
+                    continue;
+                }
+                const pt = toScr(p.x, p.y);
+                ctx.fillStyle = `rgba(251, 146, 60, ${p.life})`;
+                ctx.beginPath();
+                ctx.arc(pt.px, pt.py, 3.5 * p.life, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const vAng = Math.atan2(-hState.vy, hState.vx);
+            const burning = hState.phase === 'BURN_1' || hState.phase === 'BURN_2';
+            drawCleanRocket(ctx, rPos.px, rPos.py, vAng, burning);
+        }
+
+        function drawPlanetBody(context, x, y, radius, colors) {
+            context.save();
+            const glow = context.createRadialGradient(x, y, radius * 0.7, x, y, radius * 2.0);
+            glow.addColorStop(0, 'rgba(56, 189, 248, 0.3)');
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            context.fillStyle = glow;
+            context.beginPath();
+            context.arc(x, y, radius * 2.0, 0, Math.PI * 2);
+            context.fill();
+
+            const grad = context.createRadialGradient(x - radius * 0.3, y - radius * 0.3, radius * 0.1, x, y, radius);
+            grad.addColorStop(0, colors[0]);
+            grad.addColorStop(0.55, colors[1]);
+            grad.addColorStop(1, colors[2]);
+            context.fillStyle = grad;
+            context.beginPath();
+            context.arc(x, y, radius, 0, Math.PI * 2);
+            context.fill();
+            context.restore();
+        }
+
+        function drawCleanVector(context, x1, y1, x2, y2, color, label) {
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            const head = 7;
+            context.save();
+            context.strokeStyle = color;
+            context.fillStyle = color;
+            context.lineWidth = 2;
+            context.beginPath();
+            context.moveTo(x1, y1);
+            context.lineTo(x2, y2);
+            context.stroke();
+
+            context.beginPath();
+            context.moveTo(x2, y2);
+            context.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+            context.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+            context.closePath();
+            context.fill();
+
+            if (label) {
+                context.font = 'bold 11px ui-monospace, monospace';
+                context.fillText(label, x2 + 6 * Math.cos(ang), y2 + 6 * Math.sin(ang));
+            }
+            context.restore();
+        }
+
+        function drawCleanRocket(context, x, y, angle, isBurning) {
+            context.save();
+            context.translate(x, y);
+            context.rotate(angle);
+
+            if (isBurning) {
+                const fLen = 16 + Math.random() * 8;
+                context.fillStyle = '#fb923c';
+                context.beginPath();
+                context.moveTo(-9, -4);
+                context.lineTo(-9 - fLen, 0);
+                context.lineTo(-9, 4);
+                context.closePath();
+                context.fill();
+            }
+
+            // Fins
+            context.fillStyle = '#ef4444';
+            context.beginPath();
+            context.moveTo(-3, -4);
+            context.lineTo(-10, -9);
+            context.lineTo(-9, -4);
+            context.closePath();
+            context.fill();
+
+            context.beginPath();
+            context.moveTo(-3, 4);
+            context.lineTo(-10, 9);
+            context.lineTo(-9, 4);
+            context.closePath();
+            context.fill();
+
+            // Body
+            context.fillStyle = '#f8fafc';
+            context.beginPath();
+            context.moveTo(13, 0);
+            context.quadraticCurveTo(5, -6, -8, -4.5);
+            context.lineTo(-8, 4.5);
+            context.quadraticCurveTo(5, 6, 13, 0);
+            context.closePath();
+            context.fill();
+
+            // Window
+            context.fillStyle = '#38bdf8';
+            context.beginPath();
+            context.arc(1, 0, 2.3, 0, Math.PI * 2);
+            context.fill();
+
+            context.restore();
+        }
+
+        function renderEnergyHistoryChart() {
+            const rect = chartCanvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (chartCanvas.width !== Math.floor(rect.width * dpr) || chartCanvas.height !== Math.floor(rect.height * dpr)) {
+                chartCanvas.width = Math.floor(rect.width * dpr);
+                chartCanvas.height = Math.floor(rect.height * dpr);
+            }
+
+            cCtx.save();
+            cCtx.scale(dpr, dpr);
+            const W = rect.width;
+            const H = rect.height;
+            cCtx.clearRect(0, 0, W, H);
+
+            if (app.energyHistory.length < 2) {
+                cCtx.restore();
+                return;
+            }
+
+            let maxVal = 40;
+            let minVal = -60;
+            for (const pt of app.energyHistory) {
+                maxVal = Math.max(maxVal, pt.K * 1.15, pt.E * 1.15);
+                minVal = Math.min(minVal, pt.U * 1.15, pt.E * 1.15);
+            }
+
+            const yPx = (v) => ((maxVal - v) / (maxVal - minVal)) * (H - 8) + 4;
+            const y0 = yPx(0);
+            cCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+            cCtx.setLineDash([3, 3]);
+            cCtx.beginPath();
+            cCtx.moveTo(0, y0);
+            cCtx.lineTo(W, y0);
+            cCtx.stroke();
+            cCtx.setLineDash([]);
+
+            const plotLine = (key, color, w) => {
+                cCtx.strokeStyle = color;
+                cCtx.lineWidth = w;
+                cCtx.beginPath();
+                app.energyHistory.forEach((pt, idx) => {
+                    const x = (idx / 219) * W;
+                    const y = yPx(pt[key]);
+                    if (idx === 0) cCtx.moveTo(x, y);
+                    else cCtx.lineTo(x, y);
+                });
+                cCtx.stroke();
+            };
+
+            plotLine('K', '#a3e635', 1.8);
+            plotLine('U', '#38bdf8', 1.8);
+            plotLine('E', '#fbbf24', 2.2);
+
+            cCtx.restore();
+        }
+
+        // ============================================================================
+        // SYNCHRONIZE UI LABELS, FORMULAS & TELEMETRY
+        // ============================================================================
+        function syncUI() {
+            const m = getHohmannMath();
+            const u = EARTH_PARAMS.unit;
+            const fmtDist = (r) => `${Math.round(r * EARTH_PARAMS.R0_km).toLocaleString()} km`;
+
+            document.getElementById('lblR1').textContent = `${hState.r1.toFixed(2)} ${u} (${fmtDist(hState.r1)})`;
+            document.getElementById('lblR2').textContent = `${hState.r2.toFixed(2)} ${u} (${fmtDist(hState.r2)})`;
+            document.getElementById('lblEta').textContent = `${Math.round(hState.eta * 100)}% (${Math.round(hState.eta * 100) === 100 ? '標準' : '自訂偏差'})`;
+
+            const dv1Kms = m.dv1 * hState.eta * EARTH_PARAMS.V0_kms;
+            const dv2Kms = m.dv2 * EARTH_PARAMS.V0_kms;
+            document.getElementById('subBurn1').textContent = `${dv1Kms >= 0 ? '+' : ''}${dv1Kms.toFixed(2)} km/s`;
+            document.getElementById('subBurn2').textContent = `${dv2Kms >= 0 ? '+' : ''}${dv2Kms.toFixed(2)} km/s`;
+
+            const canBurn1 = hState.phase === 'ORBIT_1' || hState.phase === 'WAIT_WINDOW';
+            const canBurn2 = hState.phase === 'TRANSFER' || hState.phase === 'FREE_ELLIPSE';
+            document.getElementById('btnBurn1').disabled = !canBurn1;
+            document.getElementById('btnBurn1').classList.toggle('opacity-40', !canBurn1);
+            document.getElementById('btnBurn2').disabled = !canBurn2;
+            document.getElementById('btnAutoHohmann').disabled = hState.phase !== 'ORBIT_1';
+            document.getElementById('btnAutoHohmann').classList.toggle('opacity-40', hState.phase !== 'ORBIT_1');
+
+            // Formula Tab Values
+            document.getElementById('fValAt').innerHTML = `a<sub>t</sub> = ${m.at.toFixed(2)} ${u}`;
+            document.getElementById('fValTh').innerHTML = `t<sub>H</sub> = ${(m.tH * EARTH_PARAMS.T0_min).toFixed(1)} ${EARTH_PARAMS.timeUnit}`;
+            document.getElementById('fValV1').textContent = `v₁ = ${(m.v1 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('fValV2').textContent = `v₂ = ${(m.v2 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('fValVt1').innerHTML = `起點 v<sub>t1</sub> = ${(m.vt1 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('fValVt2').innerHTML = `終點 v<sub>t2</sub> = ${(m.vt2 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('fValDv1').textContent = `Δv₁ = ${dv1Kms >= 0 ? '+' : ''}${dv1Kms.toFixed(2)} km/s`;
+            document.getElementById('fValDv2').textContent = `Δv₂ = ${dv2Kms >= 0 ? '+' : ''}${dv2Kms.toFixed(2)} km/s`;
+
+            // Integrated Control Panel Velocity Row Values
+            document.getElementById('ctrlValV1').textContent = `${(m.v1 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('ctrlValV2').textContent = `${(m.v2 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('ctrlValVt1').textContent = `${(m.vt1 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+            document.getElementById('ctrlValVt2').textContent = `${(m.vt2 * EARTH_PARAMS.V0_kms).toFixed(2)} km/s`;
+
+            const statusMap = {
+                ORBIT_1: '階段 1：初始圓軌道巡航中',
+                WAIT_WINDOW: '自動導航：等待最佳發射相位角...',
+                BURN_1: '第一次點火加速中 (Δv₁)',
+                TRANSFER: '階段 2：霍曼轉移橢圓軌道滑行中',
+                FREE_ELLIPSE: '橢圓軌道巡航中 (可點擊第二次點火圓化)',
+                BURN_2: '第二次點火圓化中 (Δv₂)',
+                ORBIT_2: '階段 3：已成功進入目標圓軌道'
+            };
+            document.getElementById('statusText').textContent = statusMap[hState.phase] || '';
+        }
+
+        function updateLiveTelemetryStrip() {
+            const tel = getHohmannTelemetry();
+            const scaleGJ = EARTH_PARAMS.E0_MJkg * (EARTH_PARAMS.rocketMass / 1000);
+
+            const K = tel.K_norm * scaleGJ;
+            const U = tel.U_norm * scaleGJ;
+            const E = tel.E_norm * scaleGJ;
+
+            document.getElementById('telLabel3').textContent = '動能 K';
+            document.getElementById('telVal3').textContent = `+${K.toFixed(1)} GJ`;
+            document.getElementById('telSub3').textContent = '½mv²';
+
+            document.getElementById('telLabel4').textContent = '重力位能 U';
+            document.getElementById('telVal4').textContent = `${U.toFixed(1)} GJ`;
+            document.getElementById('telSub4').textContent = '-GMm/r';
+
+            document.getElementById('telLabel5').textContent = '總力學能 E';
+            document.getElementById('telVal5').textContent = `${E.toFixed(1)} GJ`;
+            document.getElementById('telSub5').textContent = 'K + U';
+            document.getElementById('fValE').textContent = `E = ${E.toFixed(1)} GJ`;
+        }
+
+        // ============================================================================
+        // EVENT BINDINGS & NAVIGATION
+        // ============================================================================
+        function updatePanelVisibility() {
+            const isControls = app.rightTab === 'CONTROLS';
+
+            document.getElementById('hohmannControlsPane').classList.toggle('hidden', !isControls);
+            document.getElementById('hohmannFormulasPane').classList.toggle('hidden', isControls);
+
+            document.getElementById('tabControlsBtn').className = isControls
+                ? 'flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-white shadow'
+                : 'flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
+            document.getElementById('tabFormulasBtn').className = !isControls
+                ? 'flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-white shadow'
+                : 'flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
+
+            syncUI();
+        }
+
+        document.getElementById('tabControlsBtn').addEventListener('click', () => {
+            app.rightTab = 'CONTROLS';
+            updatePanelVisibility();
+        });
+
+        document.getElementById('tabFormulasBtn').addEventListener('click', () => {
+            app.rightTab = 'FORMULAS';
+            updatePanelVisibility();
+        });
+
+        // Playback Controls
+        document.getElementById('playPauseBtn').addEventListener('click', () => {
+            app.playing = !app.playing;
+            document.getElementById('playPauseBtn').textContent = app.playing ? '暫停' : '繼續';
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            resetHohmann();
+        });
+
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            app.simSpeed = parseFloat(e.target.value);
+            document.getElementById('speedLabel').textContent = `${app.simSpeed.toFixed(1)}x`;
+        });
+
+        // Hohmann Controls
+        ['sldR1', 'sldR2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', resetHohmann);
+        });
+        document.getElementById('sldEta').addEventListener('input', () => {
+            hState.eta = parseFloat(document.getElementById('sldEta').value) / 100;
+            syncUI();
+        });
+
+        document.getElementById('btnAutoHohmann').addEventListener('click', () => {
+            if (hState.phase !== 'ORBIT_1') return;
+            document.getElementById('sldEta').value = '100';
+            hState.eta = 1.0;
+            hState.autoMode = true;
+            app.playing = true;
+            document.getElementById('playPauseBtn').textContent = '暫停';
+
+            if (document.getElementById('chkTarget').checked) {
+                const m = getHohmannMath();
+                const rAng = Math.atan2(hState.y, hState.x);
+                hState.targetAngle = rAng + m.leadAngle + (hState.r2 > hState.r1 ? 0.12 : -0.12);
+                hState.phase = 'WAIT_WINDOW';
+                syncUI();
+            } else {
+                triggerHohmannBurn1();
+            }
+        });
+
+        document.getElementById('btnBurn1').addEventListener('click', () => {
+            hState.autoMode = false;
+            app.playing = true;
+            triggerHohmannBurn1();
+        });
+
+        document.getElementById('btnBurn2').addEventListener('click', () => {
+            hState.autoMode = false;
+            app.playing = true;
+            triggerHohmannBurn2();
+        });
+
+        // Main Animation Loop
+        function animate() {
+            if (app.playing) {
+                stepHohmannPhysics();
+            }
+            renderMainCanvas();
+            renderEnergyHistoryChart();
+            updateLiveTelemetryStrip();
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            initStars();
+            resetHohmann();
+            // Ensure canvas size and first frame are drawn immediately on load
+            renderMainCanvas();
+            renderEnergyHistoryChart();
+            animate();
+        };
+    </script>
+</body>
+</html>
