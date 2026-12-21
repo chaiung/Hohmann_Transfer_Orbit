@@ -143,50 +143,46 @@
 <body class="min-h-screen flex flex-col select-none">
 
     <!-- ==========================================================================
-         TOP BAR: Clean Mode Switcher & Global Playback Controls
+         MAIN WORKSPACE: Left Stage (Header + Canvas) & Right Control/Formula Panel
          ========================================================================== -->
-    <header class="panel border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-20">
-        <!-- App Title & Mode Tabs -->
-        <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-2.5 pr-2">
-                <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
-                    </svg>
-                </div>
-                <span class="font-bold text-base tracking-wide text-white">霍曼轉移軌道物理實驗室</span>
-            </div>
-        </div>
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 max-w-[1760px] w-full mx-auto items-start">
 
-        <!-- Global Playback Bar & Status -->
-        <div class="flex flex-wrap items-center gap-3">
-            <div id="statusBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 flex items-center gap-2">
-                <span id="statusDot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-                <span id="statusText">初始圓軌道巡航中</span>
-            </div>
-
-            <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1">
-                <button id="playPauseBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition">
-                    暫停
-                </button>
-                <button id="resetBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">
-                    重置
-                </button>
-                <div class="h-4 w-px bg-slate-700 mx-1"></div>
-                <span class="text-xs text-slate-400">倍速</span>
-                <input type="range" id="speedSlider" min="0.2" max="2.5" step="0.1" value="1.0" class="w-16 sm:w-20">
-                <span id="speedLabel" class="mono text-xs text-sky-300 w-8 text-right">1.0x</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==========================================================================
-         MAIN WORKSPACE: Left Stage (Canvas + Telemetry) & Right Control/Formula Panel
-         ========================================================================== -->
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 max-w-[1760px] w-full mx-auto">
-
-        <!-- LEFT 7 COLUMNS: Interactive Starfield Canvas + Clean Bottom Telemetry -->
+        <!-- LEFT 7 COLUMNS: Title Header + Interactive Starfield Canvas -->
         <section class="lg:col-span-7 flex flex-col gap-3">
+
+            <!-- TOP BAR: Scoped to Match Canvas Width -->
+            <header class="panel rounded-2xl border border-slate-800 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20">
+                <!-- App Title -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base tracking-wide text-white">霍曼轉移軌道物理實驗室</span>
+                </div>
+
+                <!-- Global Playback Bar & Status -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 flex items-center gap-1.5">
+                        <span id="statusDot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span id="statusText">初始圓軌道巡航中</span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1">
+                        <button id="playPauseBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition">
+                            暫停
+                        </button>
+                        <button id="resetBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">
+                            重置
+                        </button>
+                        <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+                        <span class="text-xs text-slate-400">倍速</span>
+                        <input type="range" id="speedSlider" min="0.2" max="2.5" step="0.1" value="1.0" class="w-14 sm:w-16">
+                        <span id="speedLabel" class="mono text-xs text-sky-300 w-7 text-right">1.0x</span>
+                    </div>
+                </div>
+            </header>
 
             <!-- Starfield Canvas Card (Fixed Height to Prevent Resize Feedback Loop) -->
             <div class="relative h-[420px] sm:h-[490px] lg:h-[540px] shrink-0 rounded-2xl overflow-hidden border border-slate-800 bg-[#030610] shadow-2xl">
@@ -359,8 +355,8 @@
                                     <span class="flex items-center gap-1 text-sky-300"><span class="w-2 h-0.5 bg-sky-400"></span>位能 U</span>
                                 </div>
                             </div>
-                            <div class="relative flex-1 w-full">
-                                <canvas id="chartCanvas" class="w-full h-full block"></canvas>
+                            <div class="relative flex-1 w-full overflow-hidden rounded">
+                                <canvas id="chartCanvas" class="absolute inset-0 w-full h-full block"></canvas>
                             </div>
                         </div>
                     </div>
@@ -1073,16 +1069,23 @@
         function renderEnergyHistoryChart() {
             const rect = chartCanvas.parentElement.getBoundingClientRect();
             const dpr = window.devicePixelRatio || 1;
-            if (chartCanvas.width !== Math.floor(rect.width * dpr) || chartCanvas.height !== Math.floor(rect.height * dpr)) {
-                chartCanvas.width = Math.floor(rect.width * dpr);
-                chartCanvas.height = Math.floor(rect.height * dpr);
+            const W = Math.floor(rect.width);
+            const H = Math.floor(rect.height);
+            if (W <= 0 || H <= 0) return;
+
+            if (chartCanvas.width !== Math.floor(W * dpr) || chartCanvas.height !== Math.floor(H * dpr)) {
+                chartCanvas.width = Math.floor(W * dpr);
+                chartCanvas.height = Math.floor(H * dpr);
             }
 
             cCtx.save();
             cCtx.scale(dpr, dpr);
-            const W = rect.width;
-            const H = rect.height;
             cCtx.clearRect(0, 0, W, H);
+
+            // Clip drawing strictly inside the chart area
+            cCtx.beginPath();
+            cCtx.rect(0, 0, W, H);
+            cCtx.clip();
 
             if (app.energyHistory.length < 2) {
                 cCtx.restore();
@@ -1092,11 +1095,15 @@
             let maxVal = 40;
             let minVal = -60;
             for (const pt of app.energyHistory) {
-                maxVal = Math.max(maxVal, pt.K * 1.15, pt.E * 1.15);
-                minVal = Math.min(minVal, pt.U * 1.15, pt.E * 1.15);
+                maxVal = Math.max(maxVal, pt.K * 1.15, pt.E * 1.15, 0);
+                minVal = Math.min(minVal, pt.U * 1.15, pt.E * 1.15, 0);
             }
 
-            const yPx = (v) => ((maxVal - v) / (maxVal - minVal)) * (H - 8) + 4;
+            const span = Math.max(1e-3, maxVal - minVal);
+            const yPx = (v) => {
+                const raw = ((maxVal - v) / span) * (H - 8) + 4;
+                return Math.max(2, Math.min(H - 2, raw));
+            };
             const y0 = yPx(0);
             cCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
             cCtx.setLineDash([3, 3]);
